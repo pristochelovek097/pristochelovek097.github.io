@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pristochelovek097 · портфолио</title>
+  <!-- стили -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f3ee;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      color: #3d3a37;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #fcf9f7;
+      border-radius: 32px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid #ede8e2;
+    }
+
+    /* шляпка */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #e7dfd8;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-weight: 500;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      color: #2c2825;
+    }
+
+    .header .tag {
+      font-size: 0.95rem;
+      background: #e7dfd8;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      color: #4a4440;
+      font-weight: 400;
+    }
+
+    /* профиль */
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      background: #f3efe9;
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      margin-bottom: 2.5rem;
+      border: 1px solid #e7dfd8;
+    }
+
+    .profile-avatar {
+      flex-shrink: 0;
+      width: 80px;
+      height: 80px;
+      background: #d9cfc4;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: #5f5550;
+      letter-spacing: 0.02em;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .profile-info h2 {
+      font-weight: 400;
+      font-size: 1.6rem;
+      color: #2c2825;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-info .handle {
+      font-size: 0.95rem;
+      color: #7b6f67;
+      background: #e7dfd8;
+      display: inline-block;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      margin-bottom: 0.6rem;
+    }
+
+    .profile-info p {
+      max-width: 550px;
+      color: #4f4944;
+      font-size: 1rem;
+    }
+
+    .profile-link {
+      margin-left: auto;
+      align-self: center;
+      background: #d9cec3;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      color: #2f2a27;
+      text-decoration: none;
+      font-weight: 400;
+      border: 1px solid #cbc0b5;
+      transition: background 0.1s;
+    }
+
+    .profile-link:hover {
+      background: #cec2b5;
+    }
+
+    /* проекты */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0 2.2rem;
+    }
+
+    .project-card {
+      background: #faf7f4;
+      border-radius: 24px;
+      padding: 1.5rem 1.5rem 1.8rem;
+      border: 1px solid #e7dfd8;
+      transition: 0.1s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      background: #f7f2ec;
+      border-color: #d5cbc1;
+    }
+
+    .project-name {
+      font-weight: 500;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #2f2a27;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px dashed #d9cec3;
+      padding-bottom: 0.25rem;
+      display: inline-block;
+    }
+
+    .project-desc {
+      color: #4f4944;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      flex: 1;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .project-desc i {
+      color: #8f7f73;
+      font-style: normal;
+      background: #ede6de;
+      padding: 0.1rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: #8a7d73;
+      border-top: 1px solid #ede6de;
+      padding-top: 0.8rem;
+      margin-top: 0.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+    }
+
+    .project-meta span {
+      background: #ede6de;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+    }
+
+    /* особые метки для проектов, они типа не такие как все */
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #5f5550;
+    }
+
+    /* аборт */
+    .about-section {
+      background: #f3efe9;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      margin-top: 2rem;
+      border: 1px solid #e7dfd8;
+    }
+
+    .about-section h3 {
+      font-weight: 400;
+      font-size: 1.4rem;
+      color: #2c2825;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-section p {
+      font-size: 1rem;
+      color: #4f4944;
+      max-width: 700px;
+    }
+
+    .about-section .small-note {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #8a7d73;
+      border-top: 1px solid #e0d6cd;
+      padding-top: 1rem;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #e0d6cd;
+      margin: 1.8rem 0 0.8rem;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: #9a8e84;
+      margin-top: 1.5rem;
+    }
+
+    a {
+      color: #4f4944;
+      text-decoration: none;
+      border-bottom: 1px dotted #d5cbc1;
+    }
+
+    a:hover {
+      border-bottom: 1px solid #9a8e84;
+    }
+
+    .hyphen {
+      font-weight: 300;
+    }
+
+    /* адаптив */
+    @media (max-width: 680px) {
+      .container { padding: 1.5rem 1rem; }
+      .profile { flex-direction: column; align-items: flex-start; }
+      .profile-link { margin-left: 0; align-self: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- шляпка -->
+  <div class="header">
+    <h1>pristochelovek097</h1>
+    <div class="tag">github портфолио</div>
+  </div>
+
+  <!-- профиль -->
+  <div class="profile">
+    <div class="profile-avatar">p</div>
+    <div class="profile-info">
+      <h2>просто человек</h2>
+      <div class="handle">@pristochelovek097</div>
+      <p>просто делаю разные проекты. я еблан</p>
+    </div>
+    <a href="https://github.com/pristochelovek097" class="profile-link">github ↗</a>
+  </div>
+
+  <!-- проекты -->
+  <h3 style="font-weight: 400; font-size: 1.3rem; color: #2c2825; margin-bottom: 0.25rem;">проекты</h3>
+
+  <div class="projects-grid">
+    <!-- coredvd -->
+    <div class="project-card">
+      <div class="project-name">coredvd</div>
+      <div class="project-desc">
+        эмуляция dvd плееров со своими процессорами и эмуляцией прошивки
+      </div>
+      <div class="project-meta">
+        <span>эмуляция</span>
+        <span>dvd</span>
+        <span>прошивки</span>
+      </div>
+    </div>
+
+    <!-- wilix -->
+    <div class="project-card">
+      <div class="project-name">wilix</div>
+      <div class="project-desc">
+        дистрибутив линукс, на основе ядра 6.15, на своем ините и на мусле
+      </div>
+      <div class="project-meta">
+        <span>ядро 6.15</span>
+        <span>linux</span>
+      </div>
+    </div>
+
+    <!-- allahdroid-rom -->
+    <div class="project-card">
+      <div class="project-name">allahdroid-rom</div>
+      <div class="project-desc">
+        прошивка андроид основанная на д̶и̶л̶д̶а̶к̶е аосп
+      </div>
+      <div class="project-meta">
+        <span>aosp</span>
+        <span>прошивка android</span>
+      </div>
+    </div>
+
+    <!-- oneinit -->
+    <div class="project-card">
+      <div class="project-name">oneinit</div>
+      <div class="project-desc">
+        инит-система для дистрибутивов linux. предназначена для wilix
+      </div>
+      <div class="project-meta">
+        <span>init</span>
+        <span>linux</span>
+        <span>wilix</span>
+      </div>
+    </div>
+
+    <!-- wpm -->
+    <div class="project-card">
+      <div class="project-name">wpm</div>
+      <div class="project-desc">
+        wilix package manager - пакетный менеджер для wilix.
+      </div>
+      <div class="project-meta">
+        <span>package manager</span>
+        <span>wilix</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- аборт -->
+  <div class="about-section">
+    <h3>обо мне</h3>
+    <p>я просто человек, делаю обычные проекты наверное.</p>
+    <div class="small-note">
+      <span>github: pristochelovek097. проекты: coredvd, wilix, allahdroid-rom, oneinit, wpm</span>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer">
+    <span>pristochelovek097 2026</span>
+    <span>все права идут нахуй</span>
+    <span>не навайбкожено</span>
+    <span>26.06.2026</span>
+  </div>
+
+</div>
+</body>
+</html>
